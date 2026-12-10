@@ -2,11 +2,9 @@ import type { Metadata } from "next";
 import Container from "@/components/Container";
 import SectionHeading from "@/components/SectionHeading";
 import DpMaker from "@/components/DpMaker";
-import { EVENT } from "@/lib/data";
+import { DP_VENUE, EVENT } from "@/lib/data";
 
-const city = EVENT.city.split(",")[0];
-
-const description = `Make your ${EVENT.cohort} display picture: add a photo and your name, download it, and let people know you'll be in the room in ${city} on ${EVENT.dateLabel}.`;
+const description = `Make your ${EVENT.cohort} display picture: add a photo, your name and your role, and let people know you'll be at ${DP_VENUE} on ${EVENT.dateLabel}.`;
 const shareTitle = `Get your ${EVENT.cohort} DP · ${EVENT.name}`;
 
 // openGraph/twitter replace the layout's wholesale (shallow merge), so the
@@ -37,7 +35,7 @@ export default function GetDpPage() {
         <SectionHeading
           eyebrow="Get your DP"
           title="Let everyone know you'll be in the room."
-          description={`Add a photo and your name, and download a ${EVENT.cohort} display picture for your WhatsApp, Instagram, X or LinkedIn. It takes under a minute.`}
+          description={`Attending, volunteering, pitching or selling as a vendor? Add a photo, your name and your role, then download a ${EVENT.cohort} display picture for your WhatsApp, Instagram, X or LinkedIn. It takes under a minute.`}
         />
         <DpMaker />
       </Container>

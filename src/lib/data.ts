@@ -15,6 +15,10 @@ export const EVENT = {
   sponsorEmail: "musliminnovatorssummit@gmail.com",
 };
 
+// Printed on the Get DP image (and its page copy) only. Everywhere else the
+// venue is still shared directly with ticket holders.
+export const DP_VENUE = "The Hall, LAUTECH";
+
 export const CAPACITY_FACTS = [
   { value: "Limited", label: "Seats" },
   { value: "1", label: "Room — no parallel tracks" },
