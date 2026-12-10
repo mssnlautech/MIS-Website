@@ -72,7 +72,7 @@ export default function PitchathonPage() {
           <Reveal>
             <a
               href="#register"
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-gold-400 px-6 py-3 text-sm font-semibold tracking-wide text-brand-950 shadow-[0_0_0_1px_rgba(254,190,24,0.4)] transition-all duration-200 hover:scale-[1.03] hover:bg-gold-300"
+              className="group inline-flex items-center justify-center gap-2 rounded-full bg-gold-400 px-6 py-3 text-sm font-semibold tracking-wide text-brand-950 shadow-[0_0_0_1px_rgba(212,162,76,0.4)] transition-all duration-200 hover:scale-[1.03] hover:bg-gold-300"
             >
               {open ? "Register your team" : "Registration closed"}
             </a>

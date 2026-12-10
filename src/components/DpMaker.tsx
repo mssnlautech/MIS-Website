@@ -39,16 +39,14 @@ const MAX_ZOOM = 3;
 const NAME_MAX = 40;
 const TITLE_MAX = 40;
 
-// The DP has its own palette — #037C3A green and #FFB800 gold — separate from
-// the site tokens in globals.css (canvas can't read Tailwind classes anyway).
+// Brand tokens, mirrored from globals.css (canvas can't read Tailwind classes).
 const C = {
-  bg: "#037c3a",
-  ink: "#021e0f", // text on gold
-  hole: "#04401f", // empty photo circle
-  petal: "#03592a",
-  accent: "#ffb800",
+  bg: "#051f1a",
+  brand900: "#043026",
+  brand800: "#044031",
+  accent: "#c1dc01",
   cream: "#faf6ee",
-  creamDim: "#eef0ed", // lighter than the site's cream-dim so it stays readable on green
+  creamDim: "#d3d8d0",
 };
 
 const BADGES = [
@@ -175,11 +173,10 @@ function paintBackground(fonts: Fonts, wordmark: HTMLImageElement | null) {
   ctx.fillStyle = C.bg;
   ctx.fillRect(0, 0, SIZE, SIZE);
 
-  // Darken toward the corners so the photo in the middle carries the light.
-  const vignette = ctx.createRadialGradient(PHOTO.cx, PHOTO.cy, 220, PHOTO.cx, PHOTO.cy, 820);
-  vignette.addColorStop(0, "rgba(2, 30, 15, 0)");
-  vignette.addColorStop(1, "rgba(2, 30, 15, 0.45)");
-  ctx.fillStyle = vignette;
+  const glow = ctx.createRadialGradient(PHOTO.cx, PHOTO.cy, 0, PHOTO.cx, PHOTO.cy, 640);
+  glow.addColorStop(0, "rgba(0, 158, 115, 0.30)");
+  glow.addColorStop(1, "rgba(0, 158, 115, 0)");
+  ctx.fillStyle = glow;
   ctx.fillRect(0, 0, SIZE, SIZE);
 
   ctx.fillStyle = "rgba(250, 246, 238, 0.06)";
@@ -194,7 +191,7 @@ function paintBackground(fonts: Fonts, wordmark: HTMLImageElement | null) {
   ctx.save();
   ctx.translate(PHOTO.cx - 100 * scale, PHOTO.cy - 100 * scale);
   ctx.scale(scale, scale);
-  ctx.fillStyle = C.petal;
+  ctx.fillStyle = C.brand800;
   for (const petal of AMBIENT_PETALS) {
     ctx.globalAlpha = petal.opacity;
     ctx.fill(new Path2D(petal.d));
@@ -216,7 +213,7 @@ function paintBackground(fonts: Fonts, wordmark: HTMLImageElement | null) {
   drawTracked(ctx, "FOUNDING EDITION", SIZE - PAD, 144, 3.4, "right");
 
   // Footer: date left, city right.
-  ctx.strokeStyle = "rgba(250, 246, 238, 0.18)";
+  ctx.strokeStyle = "rgba(250, 246, 238, 0.12)";
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(PAD, 966);
@@ -254,7 +251,7 @@ function drawDp(
   ctx.beginPath();
   ctx.arc(cx, cy, r, 0, Math.PI * 2);
   ctx.clip();
-  ctx.fillStyle = C.hole;
+  ctx.fillStyle = C.brand900;
   ctx.fillRect(cx - r, cy - r, 2 * r, 2 * r);
   if (photo) {
     const { w, h } = photoSize(photo, view.zoom);
@@ -284,7 +281,7 @@ function drawDp(
   ctx.fill();
   const m = ctx.measureText(badge);
   const baseline = pillY + pillH / 2 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
-  ctx.fillStyle = C.ink;
+  ctx.fillStyle = C.bg;
   ctx.textBaseline = "alphabetic";
   drawTracked(ctx, badge, cx, baseline, tracking, "center");
 
@@ -743,7 +740,7 @@ export default function DpMaker() {
               type="button"
               onClick={download}
               disabled={!ready}
-              className="group inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-gold-400 px-6 py-3 text-sm font-semibold tracking-wide text-brand-950 shadow-[0_0_0_1px_rgba(254,190,24,0.4)] transition-all duration-200 hover:scale-[1.03] hover:bg-gold-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100"
+              className="group inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-gold-400 px-6 py-3 text-sm font-semibold tracking-wide text-brand-950 shadow-[0_0_0_1px_rgba(212,162,76,0.4)] transition-all duration-200 hover:scale-[1.03] hover:bg-gold-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100"
             >
               <Download04Icon size={18} />
               Download DP
