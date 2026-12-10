@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { href: "/#why", label: "Why" },
   { href: "/#format", label: "Format" },
   { href: "/pitchathon", label: "Pitchathon" },
+  { href: "/get-dp", label: "Get DP" },
   { href: "/volunteer", label: "Volunteer" },
   { href: "/partner", label: "Partners" },
   { href: "/#faq", label: "FAQ" },
@@ -66,7 +67,7 @@ export default function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className="rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-300 hover:bg-brand-800 hover:text-gold-300"
+              className="whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-300 hover:bg-brand-800 hover:text-gold-300"
             >
               {link.label}
             </Link>

@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
       // The Buildathon became the Pitchathon.
       { source: "/hackathon", destination: "/pitchathon", permanent: true },
       { source: "/admin/hackathon", destination: "/admin/pitchathon", permanent: true },
+      // Short link for flyers and WhatsApp.
+      { source: "/getdp", destination: "/get-dp", permanent: true },
     ];
   },
 };
