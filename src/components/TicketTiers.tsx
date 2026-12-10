@@ -10,7 +10,7 @@ export default function TicketTiers() {
           key={ticket.name}
           className={`flex flex-col gap-6 rounded-3xl border p-8 transition-all duration-300 hover:-translate-y-1 ${
             ticket.highlighted
-              ? "border-gold-400 bg-brand-900/80 shadow-[0_0_0_1px_rgba(212,162,76,0.3)]"
+              ? "border-gold-400 bg-brand-900/80 shadow-[0_0_0_1px_rgba(254,190,24,0.3)]"
               : "border-brand-800 bg-brand-950/60 hover:border-gold-400/50"
           }`}
         >

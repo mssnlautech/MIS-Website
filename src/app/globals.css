@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --background: #051f1a;
+  --background: #021e14;
   --foreground: #faf6ee;
-  --brand-950: #051f1a;
-  --brand-900: #043026;
-  --brand-800: #044031;
-  --brand-700: #035943;
-  --brand-600: #027757;
-  --brand-500: #009e73;
-  --brand-400: #2cae89;
-  --brand-300: #79cab0;
-  --brand-200: #c8e6d7;
-  --gold-500: #9ab001;
-  --gold-400: #c1dc01;
-  --gold-300: #d1e541;
-  --gold-200: #ddec73;
+  --brand-950: #021e14;
+  --brand-900: #04301f;
+  --brand-800: #044027;
+  --brand-700: #035935;
+  --brand-600: #027744;
+  --brand-500: #009e59;
+  --brand-400: #2cae74;
+  --brand-300: #79caa3;
+  --brand-200: #c8e6d2;
+  --gold-500: #e9a801;
+  --gold-400: #febe18;
+  --gold-300: #fed261;
+  --gold-200: #ffe299;
 
   --cream: #faf6ee;
   --cream-dim: #d3d8d0;
@@ -67,8 +67,8 @@ body {
 .brand-glow {
   background: radial-gradient(
     60% 60% at 50% 0%,
-    rgba(212, 162, 76, 0.16) 0%,
-    rgba(212, 162, 76, 0) 70%
+    rgba(254, 190, 24, 0.16) 0%,
+    rgba(254, 190, 24, 0) 70%
   );
 }
 
