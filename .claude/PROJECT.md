@@ -48,21 +48,19 @@ ticket holders directly), and the `*Email` addresses (currently
 
 ## Design system
 
-- **Brand colors** (December 2026 refresh) — two brand colors: deep green
-  `#021E14` (background/darkest, `brand-950`) and gold `#FEBE18` (accent —
-  CTAs, highlights, active states, `gold-400`), on a `#FAF6EE` cream
-  foreground. The rest of the `brand-*` scale is tints of the deep green
-  (lightness ladder unchanged from the previous palette, hue matched to
-  `#021E14`); `gold-500` / `gold-300` / `gold-200` are darker and lighter
-  steps of the gold. Tokens live in [`src/app/globals.css`](../src/app/globals.css)
+- **Brand colors** (2026 refresh) — deep forest green + chartreuse accent:
+  `#051F1A` (background/darkest), `#009E73` (core brand green), `#C1DC01`
+  (accent — CTAs, highlights, active states), `#FAF6EE` (cream
+  foreground). Tokens live in [`src/app/globals.css`](../src/app/globals.css)
   as `--brand-*` / `--gold-*` / `--cream*` CSS variables, registered in
   Tailwind v4 via `@theme inline` so they're usable as `bg-brand-900`,
-  `text-gold-300`, etc. The DP generator
-  ([`src/components/DpMaker.tsx`](../src/components/DpMaker.tsx)) is the
-  exception: the downloadable DP uses its own palette (`#037C3A` green,
-  `#FFB800` gold) and prints `DP_VENUE` from `data.ts`, at the organizers'
-  request. Change its `C` constants directly; site palette changes don't
-  apply to it.
+  `text-gold-300`, etc. **Note:** the `--gold-*` / `gold-*` token names are
+  a legacy holdover — they now hold the chartreuse accent scale
+  (`#C1DC01` family), not gold. Kept as-is to avoid a 150+ occurrence
+  rename across the codebase; treat `gold-*` as "accent" when reading it.
+  The DP generator ([`src/components/DpMaker.tsx`](../src/components/DpMaker.tsx))
+  draws on a canvas and can't read these classes, so it mirrors the hex
+  values in its `C` constants — update those too if the palette changes.
   The site is dark-themed only — there's no light-mode toggle.
 - **Typography** — three-family system, self-hosted via `next/font/local`
   (no Google Fonts / CDN link tags):
