@@ -41,10 +41,10 @@ const TITLE_MAX = 40;
 
 // Brand tokens, mirrored from globals.css (canvas can't read Tailwind classes).
 const C = {
-  bg: "#051f1a",
-  brand900: "#043026",
-  brand800: "#044031",
-  accent: "#c1dc01",
+  bg: "#021e14",
+  brand900: "#04301f",
+  brand800: "#044027",
+  accent: "#febe18",
   cream: "#faf6ee",
   creamDim: "#d3d8d0",
 };
@@ -173,8 +173,8 @@ function paintBackground(fonts: Fonts, wordmark: HTMLImageElement | null) {
   ctx.fillRect(0, 0, SIZE, SIZE);
 
   const glow = ctx.createRadialGradient(PHOTO.cx, PHOTO.cy, 0, PHOTO.cx, PHOTO.cy, 640);
-  glow.addColorStop(0, "rgba(0, 158, 115, 0.30)");
-  glow.addColorStop(1, "rgba(0, 158, 115, 0)");
+  glow.addColorStop(0, "rgba(0, 158, 89, 0.30)");
+  glow.addColorStop(1, "rgba(0, 158, 89, 0)");
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, SIZE, SIZE);
 
@@ -739,7 +739,7 @@ export default function DpMaker() {
               type="button"
               onClick={download}
               disabled={!ready}
-              className="group inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-gold-400 px-6 py-3 text-sm font-semibold tracking-wide text-brand-950 shadow-[0_0_0_1px_rgba(212,162,76,0.4)] transition-all duration-200 hover:scale-[1.03] hover:bg-gold-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100"
+              className="group inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-gold-400 px-6 py-3 text-sm font-semibold tracking-wide text-brand-950 shadow-[0_0_0_1px_rgba(254,190,24,0.4)] transition-all duration-200 hover:scale-[1.03] hover:bg-gold-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100"
             >
               <Download04Icon size={18} />
               Download DP
