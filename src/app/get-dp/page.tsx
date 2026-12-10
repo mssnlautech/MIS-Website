@@ -6,9 +6,28 @@ import { EVENT } from "@/lib/data";
 
 const city = EVENT.city.split(",")[0];
 
+const description = `Make your ${EVENT.cohort} display picture: add a photo and your name, download it, and let people know you'll be in the room in ${city} on ${EVENT.dateLabel}.`;
+const shareTitle = `Get your ${EVENT.cohort} DP · ${EVENT.name}`;
+
+// openGraph/twitter replace the layout's wholesale (shallow merge), so the
+// image and site name are restated here.
 export const metadata: Metadata = {
   title: "Get your DP",
-  description: `Make your ${EVENT.cohort} display picture: add a photo and your name, download it, and let people know you'll be in the room in ${city} on ${EVENT.dateLabel}.`,
+  description,
+  openGraph: {
+    title: shareTitle,
+    description,
+    url: "/get-dp",
+    siteName: `${EVENT.name} — ${EVENT.cohort}`,
+    images: ["/MIS_LOGO.jpg"],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: shareTitle,
+    description,
+    images: ["/MIS_LOGO.jpg"],
+  },
 };
 
 export default function GetDpPage() {

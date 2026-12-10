@@ -5,7 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import "./globals.css";
 
-const siteUrl = "https://misummit.org";
+const siteUrl = "https://event.mssnlautech.org";
 const title = "Muslim Innovators Summit — MIS 1.0";
 const description =
   "Limited seats. One room. Ogbomoso. MIS 1.0 is the founding edition of the Muslim Innovators Summit — a day of talks, panels, and a pitchathon for Muslim founders, engineers, and builders in tech.";
