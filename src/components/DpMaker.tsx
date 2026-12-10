@@ -23,7 +23,7 @@ import {
   ZoomOutAreaIcon,
 } from "hugeicons-react";
 import { AMBIENT_PETALS } from "./AmbientMark";
-import { EVENT } from "@/lib/data";
+import { DP_VENUE, EVENT } from "@/lib/data";
 
 // ---------------------------------------------------------------------------
 // Canvas layout. Everything is drawn at 1080×1080 — the size Instagram,
@@ -39,20 +39,23 @@ const MAX_ZOOM = 3;
 const NAME_MAX = 40;
 const TITLE_MAX = 40;
 
-// Brand tokens, mirrored from globals.css (canvas can't read Tailwind classes).
+// The DP has its own palette — #037C3A green and #FFB800 gold — separate from
+// the site tokens in globals.css (canvas can't read Tailwind classes anyway).
 const C = {
-  bg: "#021e14",
-  brand900: "#04301f",
-  brand800: "#044027",
-  accent: "#febe18",
+  bg: "#037c3a",
+  ink: "#021e0f", // text on gold
+  hole: "#04401f", // empty photo circle
+  petal: "#03592a",
+  accent: "#ffb800",
   cream: "#faf6ee",
-  creamDim: "#d3d8d0",
+  creamDim: "#eef0ed", // lighter than the site's cream-dim so it stays readable on green
 };
 
 const BADGES = [
-  { id: "attending", label: "Attending", text: "I’LL BE ATTENDING" },
-  { id: "volunteering", label: "Volunteering", text: "I’LL BE VOLUNTEERING" },
-  { id: "pitching", label: "Pitching", text: "I’LL BE PITCHING" },
+  { id: "attending", label: "Attendee", text: "I’LL BE ATTENDING" },
+  { id: "volunteering", label: "Volunteer", text: "I’LL BE VOLUNTEERING" },
+  { id: "pitching", label: "Pitching team", text: "I’LL BE PITCHING" },
+  { id: "vendor", label: "Vendor", text: "I’LL BE A VENDOR" },
 ] as const;
 
 type BadgeId = (typeof BADGES)[number]["id"];
@@ -172,10 +175,11 @@ function paintBackground(fonts: Fonts, wordmark: HTMLImageElement | null) {
   ctx.fillStyle = C.bg;
   ctx.fillRect(0, 0, SIZE, SIZE);
 
-  const glow = ctx.createRadialGradient(PHOTO.cx, PHOTO.cy, 0, PHOTO.cx, PHOTO.cy, 640);
-  glow.addColorStop(0, "rgba(0, 158, 89, 0.30)");
-  glow.addColorStop(1, "rgba(0, 158, 89, 0)");
-  ctx.fillStyle = glow;
+  // Darken toward the corners so the photo in the middle carries the light.
+  const vignette = ctx.createRadialGradient(PHOTO.cx, PHOTO.cy, 220, PHOTO.cx, PHOTO.cy, 820);
+  vignette.addColorStop(0, "rgba(2, 30, 15, 0)");
+  vignette.addColorStop(1, "rgba(2, 30, 15, 0.45)");
+  ctx.fillStyle = vignette;
   ctx.fillRect(0, 0, SIZE, SIZE);
 
   ctx.fillStyle = "rgba(250, 246, 238, 0.06)";
@@ -190,7 +194,7 @@ function paintBackground(fonts: Fonts, wordmark: HTMLImageElement | null) {
   ctx.save();
   ctx.translate(PHOTO.cx - 100 * scale, PHOTO.cy - 100 * scale);
   ctx.scale(scale, scale);
-  ctx.fillStyle = C.brand800;
+  ctx.fillStyle = C.petal;
   for (const petal of AMBIENT_PETALS) {
     ctx.globalAlpha = petal.opacity;
     ctx.fill(new Path2D(petal.d));
@@ -212,7 +216,7 @@ function paintBackground(fonts: Fonts, wordmark: HTMLImageElement | null) {
   drawTracked(ctx, "FOUNDING EDITION", SIZE - PAD, 144, 3.4, "right");
 
   // Footer: date left, city right.
-  ctx.strokeStyle = "rgba(250, 246, 238, 0.12)";
+  ctx.strokeStyle = "rgba(250, 246, 238, 0.18)";
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(PAD, 966);
@@ -225,7 +229,7 @@ function paintBackground(fonts: Fonts, wordmark: HTMLImageElement | null) {
   ctx.fillText(EVENT.dateLabel.toUpperCase(), PAD, 1016);
   ctx.textAlign = "right";
   ctx.fillStyle = C.creamDim;
-  ctx.fillText(EVENT.city.toUpperCase(), SIZE - PAD, 1016);
+  ctx.fillText(DP_VENUE.toUpperCase(), SIZE - PAD, 1016);
 
   return canvas;
 }
@@ -250,7 +254,7 @@ function drawDp(
   ctx.beginPath();
   ctx.arc(cx, cy, r, 0, Math.PI * 2);
   ctx.clip();
-  ctx.fillStyle = C.brand900;
+  ctx.fillStyle = C.hole;
   ctx.fillRect(cx - r, cy - r, 2 * r, 2 * r);
   if (photo) {
     const { w, h } = photoSize(photo, view.zoom);
@@ -280,7 +284,7 @@ function drawDp(
   ctx.fill();
   const m = ctx.measureText(badge);
   const baseline = pillY + pillH / 2 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
-  ctx.fillStyle = C.bg;
+  ctx.fillStyle = C.ink;
   ctx.textBaseline = "alphabetic";
   drawTracked(ctx, badge, cx, baseline, tracking, "center");
 
@@ -692,7 +696,7 @@ export default function DpMaker() {
                 value={title}
                 maxLength={TITLE_MAX}
                 autoComplete="organization-title"
-                placeholder="e.g. Product Designer or Student, LAUTECH"
+                placeholder="e.g. Student, LAUTECH"
                 onChange={(e) => setTitle(e.target.value)}
                 className={INPUT}
               />
@@ -700,8 +704,8 @@ export default function DpMaker() {
           </div>
         </Step>
 
-        <Step number="03" title="Your badge">
-          <div role="radiogroup" aria-label="Badge" className="grid grid-cols-3 gap-2">
+        <Step number="03" title="Your role">
+          <div role="radiogroup" aria-label="Role" className="grid grid-cols-2 gap-2">
             {BADGES.map((b) => {
               const checked = badge === b.id;
               return (

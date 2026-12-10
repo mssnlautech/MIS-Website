@@ -58,9 +58,11 @@ ticket holders directly), and the `*Email` addresses (currently
   as `--brand-*` / `--gold-*` / `--cream*` CSS variables, registered in
   Tailwind v4 via `@theme inline` so they're usable as `bg-brand-900`,
   `text-gold-300`, etc. The DP generator
-  ([`src/components/DpMaker.tsx`](../src/components/DpMaker.tsx)) draws on
-  a canvas and can't read these classes, so it mirrors the hex values —
-  update it too when the palette changes.
+  ([`src/components/DpMaker.tsx`](../src/components/DpMaker.tsx)) is the
+  exception: the downloadable DP uses its own palette (`#037C3A` green,
+  `#FFB800` gold) and prints `DP_VENUE` from `data.ts`, at the organizers'
+  request. Change its `C` constants directly; site palette changes don't
+  apply to it.
   The site is dark-themed only — there's no light-mode toggle.
 - **Typography** — three-family system, self-hosted via `next/font/local`
   (no Google Fonts / CDN link tags):
