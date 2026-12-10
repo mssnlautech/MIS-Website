@@ -19,6 +19,7 @@ const EXPLORE_LINKS = [
 ];
 
 const INVOLVED_LINKS = [
+  { href: "/get-dp", label: "Get your DP" },
   { href: "/pitchathon", label: "Join the Pitchathon" },
   { href: "/volunteer", label: "Apply to volunteer" },
   { href: "/partner", label: "Partner with us" },
